@@ -1,0 +1,52 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id             String   @id @default(cuid())
+  name           String
+  age            Int
+  photo          String
+  bio            String
+  city           String
+  interests      String
+  isDiscoverable Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  sentSwipes     Swipe[]  @relation("SwipeFrom")
+  receivedSwipes Swipe[]  @relation("SwipeTo")
+
+  matchesAsA     Match[]  @relation("MatchA")
+  matchesAsB     Match[]  @relation("MatchB")
+}
+
+model Swipe {
+  id           String   @id @default(cuid())
+  fromProfileId String
+  toProfileId   String
+  action        String
+  createdAt     DateTime @default(now())
+
+  fromProfile Profile @relation("SwipeFrom", fields: [fromProfileId], references: [id])
+  toProfile   Profile @relation("SwipeTo", fields: [toProfileId], references: [id])
+
+  @@unique([fromProfileId, toProfileId])
+}
+
+model Match {
+  id         String   @id @default(cuid())
+  profileAId String
+  profileBId String
+  createdAt  DateTime @default(now())
+
+  profileA Profile @relation("MatchA", fields: [profileAId], references: [id])
+  profileB Profile @relation("MatchB", fields: [profileBId], references: [id])
+
+  @@unique([profileAId, profileBId])
+}
