@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 /app/generated/prisma
+migration-backup.json
+# Local databases and migration exports
+prisma/*.db
+migration-backup.json
+
+# Local SQLite migration history backup
