@@ -142,7 +142,9 @@ The application is deployed using Vercel, with Neon PostgreSQL providing the hos
 The production deployment uses environment variables configured in Vercel for database connectivity.
 
 **Live Application:** https://coy-discover-ten.vercel.app/
-
+![Discover Screen](screenshots/home.png)
+![Discover Screen](screenshots/home1.png)
+![matches screen](screenshots/matches.png)
 ## Notes
 
 - The project currently uses mock profiles and a shared demo user for evaluation.
